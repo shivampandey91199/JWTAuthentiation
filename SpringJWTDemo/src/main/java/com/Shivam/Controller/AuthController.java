@@ -33,6 +33,7 @@ public class AuthController {
 
 	private Logger logger = LoggerFactory.getLogger(AuthController.class);
 
+	@PostMapping("/login")
 	public ResponseEntity<JWTResponse> login(@RequestBody JWTRequest req){
 		this.doAuthenticate(req.getemail(), req.getPassword());
 		 UserDetails userDetails = userDetailService.loadUserByUsername(req.getemail());
@@ -58,3 +59,4 @@ public class AuthController {
 	}
 
 }
+
